@@ -43,6 +43,10 @@ leaveEl.addEventListener('click', async () => {
   await chrome.runtime.sendMessage({type: 'leave', force: true})
   refresh()
 })
+// Toujours la dernière version publiée (release GitHub fabriquée à chaque version sur main).
+document.getElementById('zip').addEventListener('click', () =>
+  chrome.tabs.create({url: 'https://github.com/lusowall/miaw-vocal/releases/latest/download/miaw-vocal.zip'})
+)
 document.getElementById('mic').addEventListener('click', () =>
   chrome.tabs.create({url: chrome.runtime.getURL('permission.html')})
 )

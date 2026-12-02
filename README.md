@@ -2,6 +2,10 @@
 
 > **Extension non officielle : elle n'est ni créée ni soutenue par miaw.tv.**
 
+### [Télécharger l'extension (zip)](https://github.com/lusowall/miaw-vocal/releases/latest/download/miaw-vocal.zip)
+
+Toujours la dernière version, en un clic. Ensuite : voir [Installer](#installer).
+
 Extension Chrome : quand tu entres dans une watch party sur `https://miaw.tv/watch-party/XXXXXX`,
 un vocal démarre tout seul avec les autres membres de la party qui ont aussi l'extension.
 
@@ -32,10 +36,14 @@ un vocal démarre tout seul avec les autres membres de la party qui ont aussi l'
 
 ## Installer
 
-1. `chrome://extensions` → activer **Mode développeur**
-2. **Charger l'extension non empaquetée** → choisir le dossier `miaw-voice/extension`
-   (après une mise à jour : bouton ↻ de l'extension, puis recharger l'onglet miaw)
-3. La première fois, un onglet s'ouvre pour autoriser le micro (une seule fois)
+1. [Télécharge le zip](https://github.com/lusowall/miaw-vocal/releases/latest/download/miaw-vocal.zip)
+   et extrais-le (clic droit → Extraire tout)
+2. `chrome://extensions` → activer **Mode développeur**
+3. **Charger l'extension non empaquetée** → choisir le dossier `miaw-vocal` extrait
+4. La première fois, un onglet s'ouvre pour autoriser le micro (une seule fois)
+
+Le zip est fabriqué tout seul par GitHub à chaque nouvelle version publiée sur `main`
+(onglet *Releases* du dépôt).
 
 ## Mises à jour automatiques (désactivées par défaut)
 
