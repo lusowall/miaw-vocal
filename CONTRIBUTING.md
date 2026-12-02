@@ -39,7 +39,10 @@ Vérifié automatiquement sur chaque pull request :
 1. Sur `dev`, augmente `version` dans `extension/manifest.json` (ex. `1.2.1` → `1.2.2`).
 2. `node build.mjs` (met à jour `extension/files.json`), puis commit et push sur `dev`.
 3. Ouvre une pull request **`dev` → `main`** et fusionne-la avec **« Create a merge commit »**.
-4. Les extensions avec les mises à jour automatiques s'installent la nouvelle version dans les 6 heures
-   (jamais pendant un vocal). Les autres : télécharger le dossier `extension/` et le recharger dans Chrome.
+4. GitHub fabrique tout seul `miaw-vocal.zip` et publie la release `vX.Y.Z` : le lien
+   [releases/latest/download/miaw-vocal.zip](https://github.com/lusowall/miaw-vocal/releases/latest/download/miaw-vocal.zip)
+   donne toujours la dernière version, en un clic.
+5. Les extensions avec les mises à jour automatiques s'installent la nouvelle version dans les 6 heures
+   (jamais pendant un vocal). Les autres : télécharger le zip et le recharger dans Chrome.
 
 Sans changement de version, les mises à jour automatiques ne voient rien : pense à l'étape 1.
