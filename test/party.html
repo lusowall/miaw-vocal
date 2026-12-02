@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fausse party miaw (test)</title>
+    <!-- Comme le vrai manifeste : page-hook.js tourne avant le site (document_start, monde MAIN). -->
+    <script src="/extension/page-hook.js"></script>
+    <style>
+      body { margin: 0; background: #05080a; color: #fafbfb; font-family: ui-sans-serif, system-ui, sans-serif; }
+      header { position: fixed; inset: 0 0 auto 0; height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 24px; background: #05080a; border-bottom: 1px solid #22282b; z-index: 50; }
+      main { padding: 96px 24px 40px; }
+      .player { position: relative; max-width: 900px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #1b2a12, #0c1012); }
+      .player button { position: absolute; right: 12px; bottom: 12px; }
+    </style>
+  </head>
+  <body>
+    <header><b>MIAW</b><span style="color:#9a9ea0">fausse page de test</span></header>
+    <main>
+      <div class="player" id="player"><button id="fs" type="button">Plein écran</button></div>
+    </main>
+    <script src="/test/fake-ext.bundle.js"></script>
+    <script>
+      const q = new URLSearchParams(location.search)
+      const code = location.pathname.split('/').filter(Boolean).pop()
+      // Le site ouvre son flux SSE quand la party s'affiche…
+      setTimeout(() => {
+        window.es = new EventSource(`/api/party/${code}/events?me=${encodeURIComponent(q.get('me') || 'm_luso')}`)
+        window.es.onmessage = () => {}
+      }, 400)
+      // …et le script de l'extension arrive plus tard (document_idle).
+      setTimeout(() => {
+        const s = document.createElement('script')
+        s.src = '/extension/content.js'
+        document.body.appendChild(s)
+      }, 1500)
+      document.getElementById('fs').onclick = () => document.getElementById('player').requestFullscreen()
+    </script>
+  </body>
+</html>

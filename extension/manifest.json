@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Miaw Vocal",
+  "version": "1.2.2",
+  "description": "Vocal automatique entre amis dans les watch parties miaw.tv. Peer-to-peer, sans serveur. Extension non officielle.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["offscreen", "storage", "tabs", "alarms", "scripting"],
+  "host_permissions": ["https://miaw.tv/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://miaw.tv/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://miaw.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Miaw Vocal",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle-mute": {
+      "suggested_key": {"default": "Alt+Shift+M"},
+      "description": "Couper / réactiver le micro"
+    }
+  }
+}

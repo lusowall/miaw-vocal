@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Test des relais</title>
+<pre id="out">test en cours…</pre>
+<script src="relay-test.bundle.js"></script>
+<script>
+  setInterval(() => {
+    document.getElementById('out').textContent = JSON.stringify(window.relayResults, null, 2)
+  }, 1000)
+</script>

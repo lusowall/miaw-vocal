@@ -1,0 +1,39 @@
+name: main ← dev uniquement
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source-branch:
+    name: source-branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: La pull request vient de dev
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "dev" ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "::error::main ne reçoit que la branche dev de ce dépôt. Ouvre ta pull request vers dev."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: La version a augmenté (sinon les mises à jour automatiques ne la verront pas)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          new=$(node -p "require('./extension/manifest.json').version")
+          old=$(git show "origin/$BASE_REF:extension/manifest.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          newer=$(node -e "const a='$new'.split('.').map(Number),b='$old'.split('.').map(Number);for(let i=0;i<3;i++){if(a[i]!==b[i]){console.log(a[i]>b[i]);process.exit()}}console.log(false)")
+          if [ "$newer" != "true" ]; then
+            echo "::warning::La version reste $old : les extensions ne se mettront pas à jour. Augmente 'version' dans extension/manifest.json si c'est une nouvelle version."
+          else
+            echo "Nouvelle version : $old → $new"
+          fi

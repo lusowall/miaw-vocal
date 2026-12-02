@@ -1,0 +1,33 @@
+name: Vérifications
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Le code compilé correspond aux sources
+        run: |
+          node build.mjs
+          if ! git diff --exit-code --ignore-cr-at-eol -- extension/; then
+            echo "::error::Lance 'node build.mjs' et commite extension/offscreen.js et extension/files.json."
+            exit 1
+          fi
+      - name: Syntaxe des scripts
+        run: for f in extension/*.js test/*.mjs; do node --check "$f"; done
+      - name: Version du manifeste
+        run: node -e "const v=require('./extension/manifest.json').version; if(!/^\d+\.\d+\.\d+$/.test(v)) { console.error('version invalide: ' + v); process.exit(1) }"

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Miaw Vocal — mise à jour</title>
+    <link rel="icon" href="icons/icon-32.png" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05080a; color: #fafbfb;
+        font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .card { width: min(480px, calc(100vw - 32px)); padding: 28px; border-radius: 20px; border: 1px solid #22282b; background: #171c1e; }
+      .top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+      .top img { width: 40px; height: 40px; border-radius: 10px; }
+      h1 { font-size: 20px; margin: 0; }
+      p { color: #cfd2d3; margin: 0 0 12px; }
+      ol { color: #cfd2d3; margin: 0 0 16px; padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      code { background: rgba(250, 251, 251, .08); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+      .versions { font-size: 13px; color: #9a9ea0; margin-bottom: 12px; }
+      .versions:empty { display: none; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+      button {
+        all: unset; box-sizing: border-box; cursor: pointer; height: 40px; padding: 0 18px; border-radius: 9999px;
+        display: inline-flex; align-items: center; font-weight: 600; font-size: 14px;
+      }
+      button[hidden] { display: none; }
+      .primary { background: #c9e39a; color: #141b0b; }
+      .primary:hover { background: #d6eab0; }
+      .ghost { color: #cfd2d3; background: rgba(250, 251, 251, .08); }
+      .ghost:hover { background: rgba(250, 251, 251, .14); }
+      #msg { min-height: 1.5em; font-weight: 500; }
+      #msg.ok { color: #8fdc6a; }
+      #msg.err { color: #f05d5e; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="top"><img src="icons/icon-128.png" alt="" /><h1>Mises à jour automatiques</h1></div>
+      <div id="setup" hidden>
+        <p>Chrome ne laisse pas une extension installée « non empaquetée » se mettre à jour seule. Pour le faire à ta place, Miaw Vocal a besoin d’accéder <b>une seule fois</b> à son dossier.</p>
+        <ol>
+          <li>Clique sur <b>Choisir le dossier</b>.</li>
+          <li>Choisis le dossier <code>miaw-vocal</code> que tu as chargé dans <code>chrome://extensions</code>.</li>
+          <li>Accepte quand Chrome demande l’autorisation de modifier les fichiers (choisis « toujours » si c’est proposé).</li>
+        </ol>
+        <p>Ensuite, l’extension vérifie le dépôt <code id="repo"></code> toutes les 6 heures et s’installe toute seule, jamais pendant un vocal.</p>
+      </div>
+      <div class="versions" id="versions"></div>
+      <div id="msg"></div>
+      <div class="row">
+        <button class="primary" id="link" hidden>Choisir le dossier</button>
+        <button class="primary" id="install" hidden>Installer la mise à jour</button>
+        <button class="ghost" id="disable" hidden>Désactiver les mises à jour</button>
+      </div>
+    </div>
+    <script src="update-lib.js"></script>
+    <script src="update.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": "1.2.2",
+  "files": [
+    "background.js",
+    "content.js",
+    "icons/icon-128.png",
+    "icons/icon-16.png",
+    "icons/icon-32.png",
+    "icons/icon-48.png",
+    "manifest.json",
+    "offscreen.html",
+    "offscreen.js",
+    "page-hook.js",
+    "permission.html",
+    "permission.js",
+    "popup.html",
+    "popup.js",
+    "update-lib.js",
+    "update.html",
+    "update.js"
+  ]
+}

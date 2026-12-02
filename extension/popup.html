@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; width: 300px; padding: 16px; background: #171c1e; color: #fafbfb;
+        font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 16px; margin: 0 0 2px; }
+      .sub { color: #9a9ea0; font-size: 12.5px; margin: 0 0 14px; }
+      .status { padding: 10px 12px; border-radius: 14px; background: rgba(250, 251, 251, .05); font-size: 13px; color: #cfd2d3; }
+      .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px; border-radius: 14px; background: rgba(250, 251, 251, .05); }
+      .row div { flex: 1; }
+      .row small { display: block; color: #9a9ea0; font-size: 12px; }
+      .switch { all: unset; box-sizing: border-box; display: flex; width: 40px; height: 24px; padding: 2px; border-radius: 9999px; cursor: pointer; background: rgba(250, 251, 251, .15); }
+      .switch span { width: 20px; height: 20px; border-radius: 9999px; background: #fff; transition: transform .15s; }
+      .switch[aria-checked="true"] { background: #c9e39a; }
+      .switch[aria-checked="true"] span { transform: translateX(16px); }
+      button.btn { all: unset; box-sizing: border-box; display: block; width: 100%; margin-top: 10px; padding: 10px; border-radius: 9999px; text-align: center; font-weight: 600; cursor: pointer; background: rgba(250, 251, 251, .1); }
+      button.btn:hover { background: rgba(250, 251, 251, .16); }
+      button.leave { background: #f05d5e; color: #fff; }
+      button.leave:hover { background: #f37677; }
+      .hint { color: #9a9ea0; font-size: 12px; margin: 12px 0 0; }
+      .unofficial { color: #f05d5e; font-size: 12.5px; font-weight: 700; margin: 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon-32.png" alt="" style="width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:6px" />Miaw Vocal</h1>
+    <p class="sub">Vocal automatique dans les watch parties miaw.tv</p>
+    <div class="status" id="status">…</div>
+    <div class="row">
+      <div>Rejoindre automatiquement<small>Dès que tu entres dans une party</small></div>
+      <button class="switch" id="auto" role="switch" aria-checked="true" aria-label="Rejoindre automatiquement"><span></span></button>
+    </div>
+    <div class="row">
+      <div>Mises à jour automatiques<small id="upd">Désactivées</small></div>
+      <button class="switch" id="autoupd" role="switch" aria-checked="false" aria-label="Mises à jour automatiques"><span></span></button>
+    </div>
+    <button class="btn leave" id="leave" hidden>Quitter le vocal</button>
+    <button class="btn" id="check">Vérifier les mises à jour</button>
+    <button class="btn" id="mic">Tester / autoriser le micro</button>
+    <p class="hint">Les réglages du vocal sont aussi dans la pastille en haut de la page de la party. Micro : Alt+Shift+M.</p>
+    <p class="unofficial">Extension non officielle : elle n’est ni créée ni soutenue par miaw.tv.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>
