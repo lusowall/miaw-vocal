@@ -28,6 +28,8 @@ jobs:
             exit 1
           fi
       - name: Syntaxe des scripts
-        run: for f in extension/*.js test/*.mjs; do node --check "$f"; done
+        run: |
+          for f in extension/*.js test/*.mjs; do node --check "$f"; done
       - name: Version du manifeste
-        run: node -e "const v=require('./extension/manifest.json').version; if(!/^\d+\.\d+\.\d+$/.test(v)) { console.error('version invalide: ' + v); process.exit(1) }"
+        run: |
+          node -e "const v = require('./extension/manifest.json').version; if (!/^\d+\.\d+\.\d+$/.test(v)) { console.error('version invalide : ' + v); process.exit(1) }"
